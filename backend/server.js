@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('path');
 const db = require('./database');
 
-if (process.env.NODE_ENV !== 'production') {
+if (process.env.NODE_ENV !== 'PROD') {
     require('dotenv').config({
         path: path.join(__dirname, '../.env')
     });
