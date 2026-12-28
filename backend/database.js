@@ -21,10 +21,13 @@ db.pragma('foreign_keys = ON');
 
 // Create tables
 db.exec(`
-    CREATE TABLE IF NOT EXISTS notes (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        content TEXT NOT NULL,
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    CREATE TABLE IF NOT EXISTS clipboard (
+        id TEXT PRIMARY KEY,
+        content_type TEXT NOT NULL,
+        content_text TEXT,
+        content_blob BLOB,
+        mime_type TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
 `);
 

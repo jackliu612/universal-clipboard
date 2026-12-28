@@ -3,26 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Notes</title>
+    <title>Clipboard</title>
     <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/input.js" defer></script>
 </head>
 <body>
-    <main class="container">
-        <h1>My Notes</h1>
+    <main class="page-container">
+        <div>
+            <h1 class="title">Universal Clipboard</h1>
+        </div>
+        <div class="input-container">
+            <div class="mode-selector">
+                <div class="active-indicator" id="activeIndicator"></div>
+                <button class="mode-button active" onclick="setMode('text', this)">Text</button>
+                <button class="mode-button" onclick="setMode('image', this)">Image</button>
+            </div>
 
-        <form id="note-form">
+            <div id="textSection">
+                <textarea
+                    id="textInput"
+                    placeholder="Enter your text here..."
+                ></textarea>
+            </div>
+
+            <!-- Image upload -->
+            <div id="imageSection" hidden>
+                <div id="dropZone" class="drop-zone">
+                    <p>Drag and drop an image here</p>
+
+                    <button id="uploadButton" type="button">
+                    Upload Image
+                    </button>
+                </div>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    hidden
+                />
+            </div>
+
             <input
-                type="text"
-                id="note-content"
-                placeholder="Write a note..."
-                maxlength="1000"
-                required
-            >
-            <button type="submit">Add Note</button>
-        </form>
+                id="uploadKey"
+                type="password"
+                placeholder="Secret key"
+            />
 
-        <h2>Your Notes</h2>
-        <ul id="notes-list"></ul>
+            <div class="action-buttons">
+                <button id="submitButton" type="button">
+                    Submit
+                </button>
+
+                <button id="retrieveButton" type="button">
+                    Retrieve
+                </button>
+            </div>
+
+            <div id="resultSection" hidden>
+                <h3>Retrieved Clipboard</h3>
+
+                <p id="retrievedText" style="white-space: pre-wrap;"></p>
+
+                <img
+                    id="retrievedImage"
+                    alt="Retrieved clipboard image"
+                    style="max-width: 100%;"
+                    hidden
+                />
+            </div>
+            
+        </div>
     </main>
 
     <script src="/js/app.js"></script>
